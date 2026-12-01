@@ -20,6 +20,18 @@ jobs:
           chmod +x gradlew
           ./gradlew build
           mv build/libs/*.jar build/libs/CrazyVisuals-1.21.11.jar || true
+      - name: API list
+        if: always()
+        run: |
+          cd mdk
+          for j in $(find .gradle ~/.gradle -name 'forge-1.21.11*.jar' ! -name '*sources*' 2>/dev/null | head -5); do
+            echo "=== $j"
+            unzip -l "$j" | grep -E 'net/minecraftforge/client/event/[A-Za-z]*\.class' | awk '{print $4}'
+          done
+          echo "=== GUI classes"
+          for j in $(find .gradle ~/.gradle -name 'forge-1.21.11*.jar' ! -name '*sources*' 2>/dev/null | head -5); do
+            unzip -l "$j" | grep -iE 'client/(gui|event/.*(Gui|Hud|Layer|Overlay|Key|Render))' | awk '{print $4}'
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: CrazyVisuals
