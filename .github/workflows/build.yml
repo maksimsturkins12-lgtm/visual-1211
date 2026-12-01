@@ -1,0 +1,26 @@
+name: CrazyVisuals
+on: [push, workflow_dispatch]
+jobs:
+  jar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Build mod
+        run: |
+          V=1.21.11-61.2.5
+          curl -fLo mdk.zip https://maven.minecraftforge.net/net/minecraftforge/forge/$V/forge-$V-mdk.zip
+          unzip -q mdk.zip -d mdk
+          rm -rf mdk/src
+          cp -r src mdk/src
+          cd mdk
+          chmod +x gradlew
+          ./gradlew build
+          mv build/libs/*.jar build/libs/CrazyVisuals-1.21.11.jar || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CrazyVisuals
+          path: mdk/build/libs/CrazyVisuals-1.21.11.jar
