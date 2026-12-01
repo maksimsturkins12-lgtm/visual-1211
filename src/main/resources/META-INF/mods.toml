@@ -1,0 +1,9 @@
+modLoader="javafml"
+loaderVersion="[61,)"
+license="MIT"
+
+[[mods]]
+modId="visuals"
+version="1.0.0"
+displayName="CrazyVisuals"
+description="CrazyVisuals for 1.21.11"
